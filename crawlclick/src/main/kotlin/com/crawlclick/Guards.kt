@@ -45,11 +45,11 @@ public object Guards {
         return url.trim().trimEnd('/')
     }
 
-    /** Throws if any value carries a CrawlClick key prefix. */
+    /** Throws if any value carries a CrawlClick key prefix, in any letter case. */
     public fun refuseKeyLike(values: Iterable<String>) {
         for (value in values) {
             for (prefix in KEY_PREFIXES) {
-                require(!value.contains(prefix)) {
+                require(!value.contains(prefix, ignoreCase = true)) {
                     "a CrawlClick key ($prefix…) must never be configured in an app; keep it on your backend"
                 }
             }
