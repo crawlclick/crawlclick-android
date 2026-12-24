@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- `Guards` refuses CrawlClick key prefixes in any letter case, matching the iOS SDK (#12).
+
 ## 0.1.0 (unreleased)
 
 First version.
