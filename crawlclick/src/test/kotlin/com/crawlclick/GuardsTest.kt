@@ -29,6 +29,8 @@ class GuardsTest {
     @Test fun refusesKeys() {
         assertThrows(IllegalArgumentException::class.java) { Guards.backendBaseUrl("https://your.app/ccp_live123") }
         assertThrows(IllegalArgumentException::class.java) { Guards.refuseKeyLike(listOf("Bearer cck_abc")) }
+        assertThrows(IllegalArgumentException::class.java) { Guards.refuseKeyLike(listOf("Bearer CCK_abc")) }
+        assertThrows(IllegalArgumentException::class.java) { Guards.backendBaseUrl("https://your.app/CCP_live123") }
         Guards.refuseKeyLike(listOf("Bearer app-session-token"))
     }
 }
