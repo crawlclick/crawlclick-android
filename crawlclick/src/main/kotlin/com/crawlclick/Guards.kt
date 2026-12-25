@@ -37,8 +37,8 @@ public object Guards {
             "backendBaseUrl must be your own backend, never a CrawlClick host: CrawlClick keys are server secrets"
         }
         val scheme = uri.scheme?.lowercase()
-                val lowerHost = host.lowercase()
-                val local = lowerHost in setOf("localhost", "127.0.0.1", "[::1]", "::1", "10.0.2.2")
+        val lowerHost = host.lowercase()
+        val local = lowerHost in setOf("localhost", "127.0.0.1", "[::1]", "::1", "10.0.2.2")
         require(scheme == "https" || (scheme == "http" && local)) {
             "backendBaseUrl must use https (http is allowed only for localhost and 10.0.2.2)"
         }
