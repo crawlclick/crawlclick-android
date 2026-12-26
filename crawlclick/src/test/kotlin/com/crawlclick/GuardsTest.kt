@@ -10,6 +10,8 @@ class GuardsTest {
         assertEquals("https://your.app/v2", Guards.backendBaseUrl("https://your.app/v2"))
         assertEquals("http://10.0.2.2:3000", Guards.backendBaseUrl("http://10.0.2.2:3000"))
         assertEquals("http://localhost:3000", Guards.backendBaseUrl("http://localhost:3000"))
+        assertEquals("http://LOCALHOST:3000", Guards.backendBaseUrl("http://LOCALHOST:3000"))
+        assertEquals("http://Localhost:3000", Guards.backendBaseUrl("http://Localhost:3000"))
     }
 
     @Test fun refusesCrawlClickHosts() {
@@ -22,6 +24,7 @@ class GuardsTest {
 
     @Test fun refusesPlainHttpAndOddUrls() {
         assertThrows(IllegalArgumentException::class.java) { Guards.backendBaseUrl("http://your.app") }
+        assertThrows(IllegalArgumentException::class.java) { Guards.backendBaseUrl("http://YOUR.app") }
         assertThrows(IllegalArgumentException::class.java) { Guards.backendBaseUrl("your.app") }
         assertThrows(IllegalArgumentException::class.java) { Guards.backendBaseUrl("https://your.app/?x=1") }
     }
