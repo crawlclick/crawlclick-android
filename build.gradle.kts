@@ -3,16 +3,16 @@ import kotlinx.validation.KotlinApiCompareTask
 
 buildscript {
     dependencies {
-        classpath("org.jetbrains.kotlin:kotlin-metadata-jvm:2.4.20")
+        classpath("org.jetbrains.kotlin:kotlin-metadata-jvm:2.5.0")
     }
 }
 
 // AGP 9 compiles Kotlin itself (built-in Kotlin), so no kotlin-android plugin is applied.
 plugins {
-    id("com.android.library") version "9.3.1" apply false
-    id("com.android.application") version "9.3.1" apply false
-    id("org.jetbrains.kotlin.plugin.compose") version "2.4.20" apply false
-    id("org.jetbrains.kotlinx.binary-compatibility-validator") version "0.18.1" apply false
+    id("com.android.library") version "9.5.3" apply false
+    id("com.android.application") version "9.5.3" apply false
+    id("org.jetbrains.kotlin.plugin.compose") version "2.5.0" apply false
+    id("org.jetbrains.kotlinx.binary-compatibility-validator") version "0.18.2" apply false
 }
 
 allprojects {
