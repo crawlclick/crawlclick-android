@@ -4,6 +4,8 @@
 
 - `Guards` refuses CrawlClick key prefixes in any letter case, matching the iOS SDK (#12).
 - `Guards.backendBaseUrl` accepts `http://LOCALHOST` in any letter case for local development (#11).
+- `Placements.confirm` returns `TransportFailed` instead of throwing when a custom `Transport`
+  fails with a non-I/O exception (#13).
 
 ## 0.1.0 (unreleased)
 

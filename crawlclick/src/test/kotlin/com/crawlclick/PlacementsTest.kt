@@ -1,5 +1,6 @@
 package com.crawlclick
 
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.test.runTest
 import org.json.JSONObject
@@ -7,6 +8,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import org.junit.Assert.fail
 import org.junit.Test
 import java.io.IOException
 
@@ -94,6 +96,34 @@ class PlacementsTest {
         val error = FakeTransport(HttpResponse(500, ""))
         assertEquals(ConfirmResult.BackendError(500), placements(error).confirm(Fill.parse(FILL_BODY)!!))
         assertEquals(1, error.requests.size)
+    }
+
+    @Test fun confirmReturnsTransportFailedOnNonIoTransportFailure() = runTest {
+        val down = FakeTransport(IllegalStateException("boom"), IllegalStateException("boom"))
+        val p = placements(down)
+        val fill = Fill.parse(FILL_BODY)!!
+        assertEquals(ConfirmResult.TransportFailed("boom"), p.confirm(fill))
+        assertEquals(2, down.requests.size)
+        // Nothing reached the backend, so the app may try again while the decision is live.
+        assertEquals(false, p.isConfirmed(fill.decisionId))
+
+        val recovered = FakeTransport(IllegalStateException("boom"), ok("""{"outcome": "recorded"}"""))
+        assertEquals(ConfirmResult.Confirmed(ReceiptOutcome.RECORDED), placements(recovered).confirm(fill))
+        assertEquals(2, recovered.requests.size)
+    }
+
+    @Test fun confirmRethrowsCancellationInsteadOfRetrying() = runTest {
+        val transport = FakeTransport(CancellationException("cancelled"))
+        val p = placements(transport)
+        val fill = Fill.parse(FILL_BODY)!!
+        try {
+            p.confirm(fill)
+            fail("expected CancellationException to propagate")
+        } catch (e: CancellationException) {
+            assertEquals("cancelled", e.message)
+        }
+        assertEquals(1, transport.requests.size)
+        assertEquals(false, p.isConfirmed(fill.decisionId))
     }
 
     @Test fun unknownOutcomesAreKeptDistinct() = runTest {

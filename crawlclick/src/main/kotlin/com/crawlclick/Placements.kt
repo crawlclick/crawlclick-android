@@ -5,7 +5,6 @@ import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.withTimeout
 import org.json.JSONException
 import org.json.JSONObject
-import java.io.IOException
 
 /**
  * What your backend reported after posting the receipt (`{"outcome": "…"}`), using the reference
@@ -136,7 +135,9 @@ public class Placements(
                     val response = transport.postJson("$baseUrl/crawlclick/confirm", body, confirmTimeoutMillis)
                     answered = true
                     return parseConfirm(response)
-                } catch (e: IOException) {
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
                     lastError = e.message ?: e.javaClass.simpleName
                 }
             }

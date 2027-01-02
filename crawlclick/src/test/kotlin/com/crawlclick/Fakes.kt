@@ -1,14 +1,12 @@
 package com.crawlclick
 
-import java.io.IOException
-
 internal class FakeClock(var now: Long = 1_795_000_000_000L) : Clock {
     override fun nowMillis(): Long = now
 }
 
 internal class Recorded(val url: String, val body: String, val timeoutMillis: Long)
 
-/** Answers each request from [responses] in order; an [IOException] entry is thrown. */
+/** Answers each request from [responses] in order; an [Exception] entry is thrown. */
 internal class FakeTransport(vararg responses: Any) : Transport {
     private val queue = ArrayDeque(responses.toList())
     val requests = mutableListOf<Recorded>()
@@ -17,7 +15,7 @@ internal class FakeTransport(vararg responses: Any) : Transport {
         requests += Recorded(url, body, timeoutMillis)
         return when (val next = queue.removeFirstOrNull() ?: error("no response queued for $url")) {
             is HttpResponse -> next
-            is IOException -> throw next
+            is Exception -> throw next
             else -> error("bad fake response $next")
         }
     }
